@@ -1,0 +1,383 @@
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;600&display=swap");
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0f1c;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+
+/* Sidebar */
+nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 80px; /* collapsed by default */
+  background: linear-gradient(180deg, #000000, #000000);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 183, 255, 0.2);
+  overflow-y: auto;
+  padding-top: 20px;
+}
+
+nav.expanded {
+  width: 260px; /* expanded */
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav a {
+  color: #ccc;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+nav a:hover {
+  background: rgba(0, 183, 255, 0.1);
+  color: #00b7ff;
+  text-shadow: 0 0 8px rgba(0, 183, 255, 0.8);
+}
+
+nav .fas,
+nav .fab {
+  width: 25px;
+  font-size: 18px;
+}
+
+/* Hide text when collapsed */
+nav:not(.expanded) .nav-item {
+  display: none;
+}
+
+/* Active Link */
+.active a {
+  background: rgba(0, 0, 0, 0.15);
+  color: #00b7ff;
+}
+
+/* Header Top */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #000000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  margin-left: 80px; /* match collapsed */
+  transition: margin-left 0.3s ease;
+}
+
+.header-top.expanded {
+  margin-left: 260px;
+}
+
+.header-top .logo img {
+  width: 45px;
+}
+
+/* Menu button */
+.menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+
+.menu-btn:hover {
+  color: #00b7ff;
+}
+
+.logo img {
+  width: 150px; /* Make it wider */
+  height: auto; /* Keep aspect ratio */
+  display: block; /* Remove any inline spacing */
+  margin: 0 auto; /* Keep it centered horizontally */
+}
+
+/* Logout Button */
+.logout-btn {
+  color: #fff;
+  background: linear-gradient(90deg, #ff0044, #ff3366);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(255, 0, 68, 0.6);
+}
+
+.logout-btn:hover {
+  box-shadow: 0 0 20px rgba(255, 0, 68, 0.9), 0 0 30px rgba(255, 51, 102, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+  height: 35vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle at top, #000000, #000 80%);
+  color: #fff;
+  padding: 0 20px;
+  position: relative;
+  overflow: hidden;
+  /* margin-left removed to keep hero centered */
+  transition: none;
+  background: transparent;
+}
+
+.hero.expanded .hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes floatBg {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 1000px 1000px;
+  }
+}
+
+/* Hero Content */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  animation: floatBg 60s linear infinite;
+  background: transparent;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 183, 255, 0.6);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-family: "Orbitron", sans-serif;
+  text-shadow: 0 0 10px rgba(0, 183, 255, 0.4);
+}
+
+.hero h1 span {
+  color: #00b7ff;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 183, 255, 0.4);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+/* CTA Button */
+.cta-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #00b7ff, #0077ff);
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 183, 255, 0.6);
+}
+
+.cta-btn:hover {
+  background: linear-gradient(90deg, #0077ff, #00b7ff);
+  box-shadow: 0 0 25px rgba(0, 183, 255, 0.9), 0 0 40px rgba(0, 183, 255, 0.6);
+  transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #000000;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+  margin-left: 80px; /* collapsed default */
+  transition: margin-left 0.3s ease;
+}
+
+footer.expanded {
+  margin-left: 260px;
+}
+.menu-btn {
+  position: relative;
+  top: 5px;
+  left: 170px;
+  z-index: 1001; /* stay above nav */
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 183, 255, 0.7), 0 0 20px rgba(0, 183, 255, 0.4);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-family: "Orbitron", sans-serif;
+}
+.header-top.expanded .menu-btn {
+  margin-left: 180px; /* push it when sidebar expands */
+  transition: margin-left 0.3s ease;
+}
+/* Feature Highlights Grid */
+.feature-highlights {
+  padding: 50px 20px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 200px 200px;
+  grid-template-rows: 200px 200px;
+  gap: 99px;
+  max-width: 580px;
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.feature-card {
+  background-color: rgb#00b7ff;
+  padding: 30px;
+  border-radius: 15px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: rgba(0, 183, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 183, 255, 0.9);
+  box-shadow: 0 4px 15px rgba(0, 183, 255, 0.9);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.card-description {
+  font-size: 1rem;
+  text-shadow: rgba(0, 183, 255, 0.7), 0 0 20px rgba(0, 183, 255, 0.4);
+  color: rgba(0, 183, 255, 0.7), 0 0 20px rgba(0, 183, 255, 0.4);
+}
+
+/* Credits Sneak Peek Widget */
+.credits-section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.credits-widget {
+  background-color: rgba(0, 183, 255, 0.7), 0 0 20px rgba(0, 183, 255, 0.4);
+  display: inline-block;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.credits-title {
+  font-size: 1.2rem;
+  color: #00b7ff;
+  margin-bottom: 5px;
+}
+
+.credits-value {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #0d6f96;
+}
+
+.credits-button {
+  display: inline-block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #fff;
+  background: #00b7ff;
+  border-radius: 25px;
+  transition: margin-left 0.3s ease;
+}
+
+.credits-button:hover {
+  background: #8e24aa;
+}
+
+/* Mini About Section */
+.mini-about {
+  text-align: center;
+  padding: 50px 20px;
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}
+
+body {
+  /* Layers the stardust image over a solid black color */
+  background: #000000
+    url("https://www.transparenttextures.com/patterns/stardust.png");
+
+  /* Animation and other background properties */
+  background-repeat: repeat; /* The stardust texture is meant to be repeated */
+  background-attachment: fixed;
+  background-size: initial; /* Use 'initial' to not stretch the texture */
+  opacity: 1;
+  animation: floatBg 30s linear infinite;
+
+  /* General styling */
+  font-family: "Poppins", sans-serif;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* Add the animation keyframes */
+@keyframes floatBg {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 100%; /* Makes the background move diagonally */
+  }
+}
